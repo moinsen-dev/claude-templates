@@ -7,7 +7,9 @@ Template collection for [Claude Wizard](https://github.com/moinsen-dev/claude-wi
 ### Languages & Frameworks
 
 - **🐍 Python** - Clean project structure with uv, pytest, ruff, and mypy
-- **📱 Flutter** - Complete Flutter app with Bloc architecture, Domain-driven design, and Patrol testing
+- **📱 Flutter (Bloc/Patrol)** - Complete Flutter app with Bloc architecture, Domain-driven design, and Patrol testing
+- **🎮 Flutter Game (Flame)** - Flutter Flame game template with feature-based architecture, SQLite, and comprehensive game systems
+- **🌐 Flutter Full-Stack (Serverpod)** - Complete Flutter + Serverpod backend with authentication, database, and real-time features
 - **⚡ JavaScript** - Modern JavaScript project with testing framework
 
 ## Template Structure
@@ -52,9 +54,19 @@ claude-templates/
 │   ├── BOOTSTRAP.md        # Template metadata
 │   ├── pyproject.toml      # Python project config
 │   └── ...
-├── flutter_bloc_patrol/    # Flutter template with Bloc + Patrol
+├── flutter_bloc_patrol/    # Flutter app with Bloc + Patrol testing
 │   ├── BOOTSTRAP.md        # Template metadata
 │   ├── pubspec.yaml        # Flutter dependencies
+│   └── ...
+├── flutter_game_flame/     # Flutter Flame game template
+│   ├── BOOTSTRAP.md        # Template metadata
+│   ├── pubspec.yaml        # Game dependencies
+│   └── ...
+├── flutter_serverpod/      # Flutter + Serverpod full-stack template
+│   ├── BOOTSTRAP.md        # Template metadata
+│   ├── {{project_name}}_server/    # Serverpod backend
+│   ├── {{project_name}}_client/    # Generated client
+│   ├── {{project_name}}_flutter/   # Flutter frontend
 │   └── ...
 ├── javascript/             # JavaScript template
 │   ├── BOOTSTRAP.md        # Template metadata
