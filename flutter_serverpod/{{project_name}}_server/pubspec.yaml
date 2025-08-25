@@ -1,0 +1,23 @@
+name: {{project_name}}_server
+description: A Serverpod backend server for {{project-name}}.
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  serverpod: ^2.1.0
+  serverpod_auth_server: ^2.1.0
+  serverpod_serialization: ^2.1.0
+  serverpod_postgres: ^2.1.0
+
+dev_dependencies:
+  serverpod_test: ^2.1.0
+  test: ^1.24.0
+  mockito: ^5.4.0
+  build_runner: ^2.4.0
+  json_annotation: ^4.8.0
+
+serverpod:
+  runmode: development

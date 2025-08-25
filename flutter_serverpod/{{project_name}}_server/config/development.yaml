@@ -1,0 +1,80 @@
+# Configuration for development environment
+# This file contains settings for running the server in development mode
+
+# API Server configuration
+apiServer:
+  port: 8080
+  publicHost: localhost
+  publicPort: 8080
+  publicScheme: http
+
+# Insights server configuration (for Serverpod monitoring)
+insightsServer:
+  port: 8081
+  publicHost: localhost
+  publicPort: 8081
+  publicScheme: http
+
+# Web server configuration (for serving web assets)
+webServer:
+  port: 8082
+  publicHost: localhost
+  publicPort: 8082
+  publicScheme: http
+
+# Database configuration
+database:
+  host: localhost
+  port: 8090
+  name: {{project_name}}_dev
+  user: postgres
+  password: '{{project_name}}_password'
+  requireSsl: false
+  
+# Redis configuration (for sessions and caching)
+redis:
+  enabled: false # Set to true if using Redis
+  host: localhost
+  port: 6379
+  # password: your_redis_password
+  
+# Authentication configuration
+auth:
+  enableSignInWithEmail: true
+  sendValidationEmail: false # Set to true in production
+  minPasswordLength: 8
+  
+  # Email provider configuration
+  email:
+    fromName: '{{ProjectName}} Team'
+    fromAddress: 'noreply@{{project-name-kebab}}.com'
+  
+  # Social authentication (configure as needed)
+  google:
+    enabled: false
+    clientId: 'YOUR_GOOGLE_CLIENT_ID'
+    clientSecret: 'YOUR_GOOGLE_CLIENT_SECRET'
+    
+  apple:
+    enabled: false
+    clientId: 'YOUR_APPLE_CLIENT_ID'
+    clientSecret: 'YOUR_APPLE_CLIENT_SECRET'
+    
+  firebase:
+    enabled: false
+    projectId: 'YOUR_FIREBASE_PROJECT_ID'
+
+# Logging configuration
+logging:
+  level: info # debug, info, warning, error
+  logToFile: false
+  fileLogLevel: warning
+  
+# CORS configuration
+cors:
+  enabled: true
+  allowedOrigins:
+    - 'http://localhost:3000'
+    - 'http://localhost:8080'
+    - 'http://localhost:8081'
+    - 'http://localhost:8082'

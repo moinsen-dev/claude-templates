@@ -1,0 +1,7 @@
+class: UserPreferences
+fields:
+  theme: String # light, dark, system
+  language: String # en, es, fr, de
+  notifications: bool
+  emailUpdates: bool
+  pushNotifications: bool

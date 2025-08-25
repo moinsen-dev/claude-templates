@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database for development
+  postgres:
+    image: postgres:15
+    container_name: {{project_name}}_postgres
+    environment:
+      POSTGRES_DB: {{project_name}}_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: {{project_name}}_password
+    ports:
+      - "8090:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    networks:
+      - {{project_name}}_network
+
+  # Redis for session storage and caching (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: {{project_name}}_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - {{project_name}}_network
+    profiles:
+      - with-redis
+
+  # pgAdmin for database management (optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: {{project_name}}_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@{{project-name-kebab}}.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_LISTEN_PORT: 80
+    ports:
+      - "8091:80"
+    depends_on:
+      - postgres
+    networks:
+      - {{project_name}}_network
+    profiles:
+      - with-pgadmin
+
+volumes:
+  postgres_data:
+    name: {{project_name}}_postgres_data
+  redis_data:
+    name: {{project_name}}_redis_data
+
+networks:
+  {{project_name}}_network:
+    driver: bridge
+    name: {{project_name}}_network

@@ -1,0 +1,16 @@
+class: UserProfile
+table: user_profile
+fields:
+  id: int?
+  userId: int
+  displayName: String
+  bio: String?
+  avatarUrl: String?
+  preferences: UserPreferences
+  createdAt: DateTime
+  updatedAt: DateTime?
+
+indexes:
+  user_profile_user_id:
+    fields: userId
+    unique: true

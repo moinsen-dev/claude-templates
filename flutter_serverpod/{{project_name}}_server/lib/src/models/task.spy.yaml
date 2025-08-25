@@ -1,0 +1,20 @@
+class: Task
+table: tasks
+fields:
+  id: int?
+  title: String
+  description: String?
+  completed: bool
+  priority: TaskPriority
+  dueDate: DateTime?
+  userId: int
+  createdAt: DateTime
+  updatedAt: DateTime?
+
+indexes:
+  tasks_user_id:
+    fields: userId
+  tasks_due_date:
+    fields: dueDate
+  tasks_completed:
+    fields: completed

@@ -1,0 +1,48 @@
+# Generator configuration for Serverpod
+# This file configures how Serverpod generates code from your models and endpoints
+
+# Project type: server (standard Serverpod application) or module (reusable module)
+type: server
+
+# Server configuration
+server:
+  name: {{project_name}}_server
+  
+# Client configuration
+clients:
+  - name: {{project_name}}_client
+    path: ../{{project_name}}_client/
+    
+# Flutter client configuration
+flutter:
+  - name: {{project_name}}_flutter
+    path: ../{{project_name}}_flutter/
+    package: {{project_name}}_client
+
+# Database configuration
+database:
+  # Automatically generate database code for models with 'table' property
+  generateDatabaseCode: true
+  
+  # Create indexes based on model definitions
+  createIndexes: true
+  
+  # Validate foreign key relationships
+  validateForeignKeys: true
+
+# Code generation options
+codeGeneration:
+  # Generate client-side code
+  generateClient: true
+  
+  # Generate server-side code
+  generateServer: true
+  
+  # Generate documentation
+  generateDocs: false
+  
+  # Include comments in generated code
+  includeComments: true
+  
+  # Null safety options
+  nullSafety: true

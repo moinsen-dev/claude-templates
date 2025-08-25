@@ -1,0 +1,79 @@
+# Configuration for production environment
+# This file contains settings for running the server in production
+
+# API Server configuration
+apiServer:
+  port: 8080
+  publicHost: your-domain.com
+  publicPort: 443
+  publicScheme: https
+
+# Insights server configuration
+insightsServer:
+  port: 8081
+  publicHost: insights.your-domain.com
+  publicPort: 443
+  publicScheme: https
+
+# Web server configuration
+webServer:
+  port: 8082
+  publicHost: web.your-domain.com
+  publicPort: 443
+  publicScheme: https
+
+# Database configuration
+database:
+  host: your-db-host.com
+  port: 5432
+  name: {{project_name}}_prod
+  user: postgres
+  # Use environment variable for password in production
+  password: '${DB_PASSWORD}'
+  requireSsl: true
+  
+# Redis configuration
+redis:
+  enabled: true
+  host: your-redis-host.com
+  port: 6379
+  password: '${REDIS_PASSWORD}'
+  
+# Authentication configuration
+auth:
+  enableSignInWithEmail: true
+  sendValidationEmail: true
+  minPasswordLength: 8
+  
+  # Email provider configuration
+  email:
+    fromName: '{{ProjectName}} Team'
+    fromAddress: 'noreply@your-domain.com'
+  
+  # Social authentication
+  google:
+    enabled: true
+    clientId: '${GOOGLE_CLIENT_ID}'
+    clientSecret: '${GOOGLE_CLIENT_SECRET}'
+    
+  apple:
+    enabled: true
+    clientId: '${APPLE_CLIENT_ID}'
+    clientSecret: '${APPLE_CLIENT_SECRET}'
+    
+  firebase:
+    enabled: false
+    projectId: '${FIREBASE_PROJECT_ID}'
+
+# Logging configuration
+logging:
+  level: warning
+  logToFile: true
+  fileLogLevel: info
+  
+# CORS configuration
+cors:
+  enabled: true
+  allowedOrigins:
+    - 'https://your-domain.com'
+    - 'https://web.your-domain.com'

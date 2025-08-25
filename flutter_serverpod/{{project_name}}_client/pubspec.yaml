@@ -1,0 +1,15 @@
+name: {{project_name}}_client
+description: Generated client library for {{project-name}} Serverpod server.
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  serverpod_client: ^2.1.0
+  serverpod_serialization: ^2.1.0
+  serverpod_auth_shared_flutter: ^2.1.0
+
+dev_dependencies:
+  test: ^1.24.0
